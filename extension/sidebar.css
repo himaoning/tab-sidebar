@@ -1,0 +1,64 @@
+#tab-sidebar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: 300px;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  z-index: 2147483646 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden;
+  border-right: 1px solid #2a2a40;
+  box-shadow: 4px 0 20px rgba(0,0,0,0.4);
+  transform: translateX(-100%);
+  transition: transform 200ms ease;
+}
+#tab-sidebar.show { transform: translateX(0); }
+
+/* 头部 */
+.ts-hd { display: flex; align-items: center; justify-content: space-between; padding: 14px; border-bottom: 1px solid #2a2a40; flex-shrink: 0; }
+.ts-hd .ts-title { font-weight: 600; font-size: 18px; color: #fff; }
+.ts-close { background: none; border: none; color: #888; cursor: pointer; padding: 6px; border-radius: 6px; font-size: 18px; }
+.ts-close:hover { background: #2a2a40; color: #fff; }
+
+/* 列表 */
+.ts-list { flex: 1; overflow-y: auto; padding: 8px; }
+
+/* 分组 */
+.ts-group { margin-bottom: 6px; border-radius: 8px; }
+.ts-group-hd { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; cursor: pointer; user-select: none; transition: background 120ms; }
+.ts-group-hd:hover { background: #252540; }
+.ts-group-hd.active { background: #252540; }
+.ts-group-hd.active .ts-group-name { color: #4a9eff; }
+.ts-group-icon { width: 16px; height: 16px; border-radius: 3px; }
+.ts-group-name { font-weight: 500; font-size: 13px; color: #c0c0d0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts-group-count { font-size: 11px; color: #666; background: #252540; padding: 1px 6px; border-radius: 10px; }
+.ts-group-close { background: none; border: none; color: #666; cursor: pointer; padding: 2px 5px; border-radius: 4px; font-size: 13px; opacity: 0; transition: opacity 150ms; }
+.ts-group-hd:hover .ts-group-close { opacity: 1; }
+.ts-group-close:hover { background: #f44; color: #fff; }
+.ts-group-body { padding-left: 8px; }
+
+/* 单个标签 */
+.ts-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; margin-bottom: 2px; transition: background 120ms; position: relative; }
+.ts-item:hover { background: #252540; }
+.ts-item.active { background: #1e3a5f; border-left: 3px solid #4a9eff; }
+.ts-item[draggable="true"] { cursor: grab; }
+.ts-item[draggable="true"]:active { cursor: grabbing; }
+.ts-fav { width: 18px; height: 18px; border-radius: 3px; flex-shrink: 0; }
+.ts-info { flex: 1; min-width: 0; }
+.ts-txt { font-size: 14px; color: #e0e0e0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; }
+.ts-sub { font-size: 12px; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.ts-item.active .ts-txt { color: #fff; font-weight: 500; }
+.ts-item-close { background: none; border: none; color: #888; cursor: pointer; padding: 3px 6px; border-radius: 4px; font-size: 14px; opacity: 0; transition: opacity 150ms; }
+.ts-item:hover .ts-item-close { opacity: 1; }
+.ts-item-close:hover { background: #f44; color: #fff; }
+
+/* 底部 */
+.ts-ft { display: flex; padding: 10px 12px; border-top: 1px solid #2a2a40; gap: 8px; flex-shrink: 0; }
+.ts-btn { flex: 1; background: none; border: 1px solid #2a2a40; color: #c0c0d0; cursor: pointer; padding: 7px; border-radius: 6px; font-size: 13px; text-align: center; }
+.ts-btn:hover { background: #252540; border-color: #4a9eff; color: #fff; }

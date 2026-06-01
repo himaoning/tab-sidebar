@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Sidebar",
+  "version": "1.5.0",
+  "description": "左侧竖排标签栏",
+  "permissions": [
+    "tabs",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "sidebar.css"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_title": "切换标签栏"
+  }
+}
